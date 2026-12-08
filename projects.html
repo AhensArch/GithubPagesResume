@@ -1,0 +1,67 @@
+<!-- Full projects listing; it shares the global navigation, theme, and card renderer with the homepage. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#efe5d8" />
+  <title>Projects | Sneha Gursale</title>
+  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="cursor-shell" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <a href="index.html#hero" class="nav-logo" aria-label="Sneha Gursale home">
+      <span class="logo-mark" aria-hidden="true">
+        <span class="brand-letter brand-letter-s">S</span>
+        <span class="brand-cup">
+          <span class="steam steam-1"></span>
+          <span class="steam steam-2"></span>
+          <span class="steam steam-3"></span>
+        </span>
+        <span class="brand-letter brand-letter-g">G</span>
+      </span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="Sneha_Gursale_Cloud_Engineer_Resume.pdf" data-goatcounter-click="resume-pdf-click" target="_blank" rel="noopener noreferrer" aria-label="Open resume PDF in a new tab">Resume</a></li>
+        <li><a href="index.html#contact" class="btn-nav">Contact</a></li>
+        <li><button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section projects-page" id="projects">
+      <a class="projects-back" href="index.html#projects">&larr; Back to home</a>
+      <div class="section-header reveal">
+        <h1>All Projects</h1>
+        <p>A closer look at what I’ve been building.</p>
+      </div>
+      <!-- script.js renders every project from project-data.js into this grid. -->
+      <div class="project-grid" data-project-grid aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy;Sneha Gursale. This site has been built with AI.</p>
+    <div class="page-metrics" aria-label="Public portfolio statistics">
+      <span>Visitors: <strong data-goatcounter-counter="TOTAL" aria-live="polite">—</strong></span>
+      <span>Resume views: <strong data-goatcounter-counter="resume-pdf-click" aria-live="polite">—</strong></span>
+    </div>
+  </footer>
+
+  <!-- Load project content before the shared behavior that renders it. -->
+  <script src="project-data.js"></script>
+  <script src="script.js?v=8"></script>
+</body>
+</html>

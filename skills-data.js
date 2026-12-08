@@ -1,0 +1,31 @@
+// Skills content consumed by script.js to populate the Technologies & Tools section.
+// Add or remove skill names from this array.
+window.portfolioSkills = [
+  'Microsoft Azure',
+  'Azure Kubernetes Service (AKS)',
+  'Docker',
+  'Kubernetes',
+  'Linux',
+  'Windows',
+  'Terraform',
+  'Ansible',
+  'Packer',
+  'Azure DevOps',
+  'GitHub',
+  'GitHub Actions',
+  'Azure Monitor',
+  'Prometheus',
+  'Grafana',
+  'PagerDuty',
+  'ServiceNow',
+  'Shell Scripting',
+  'Python',
+  'Oracle SQL',
+  'LibreChat AI',
+  'SLA/SLO/SLI Management',
+  'Root Cause Analysis',
+  'PCI DSS',
+  'IAM',
+  'Secrets Management',
+  'SSL/TLS'
+];
