@@ -17,6 +17,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const response = await fetch(
           `https://ahensarch.goatcounter.com/counter/${encodeURIComponent(path)}.json`
         );
+        if (response.status === 404 && path !== 'TOTAL') {
+          counter.textContent = '0';
+          return;
+        }
         if (!response.ok) {
           throw new Error(`Counter request failed with status ${response.status}`);
         }
