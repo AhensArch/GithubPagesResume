@@ -30,6 +30,41 @@ Serving the files over HTTP is recommended over opening `index.html` directly, b
 
 The PDF, PNG, and MP4 are binary assets and cannot contain source-code comments; their purpose is documented here.
 
+## Analytics (GoatCounter)
+
+This is a static site; analytics are sent to the hosted GoatCounter service at `ahensarch.goatcounter.com`, not to a backend in this repository. No API key or server is needed. The public visitor and resume counters were removed from the page, but tracking remains enabled and reports are available in the GoatCounter dashboard.
+
+### How this project is configured
+
+1. Create a GoatCounter account and site, then use its site's `/count` endpoint. This project sends events to `https://ahensarch.goatcounter.com/count`.
+2. In `script.js`, load GoatCounter's hosted `https://gc.zgo.at/count.js` script and set its `data-goatcounter` value to that endpoint. The script is added only when the hostname is `ahensarch.github.io` and the path is `/GithubPagesResume` or below, so local previews are not tracked.
+
+   The loader pattern is:
+
+   ```js
+   const isGitHubPagesPortfolio = window.location.hostname.toLowerCase() === 'ahensarch.github.io'
+     && /^\/GithubPagesResume(?:\/|$)/.test(window.location.pathname);
+
+   if (isGitHubPagesPortfolio) {
+     const goatCounterScript = document.createElement('script');
+     goatCounterScript.async = true;
+     goatCounterScript.src = 'https://gc.zgo.at/count.js';
+     goatCounterScript.dataset.goatcounter = 'https://ahensarch.goatcounter.com/count';
+     document.head.append(goatCounterScript);
+   }
+   ```
+
+3. Include `script.js` on each HTML page that should be tracked. Both `index.html` and `projects.html` already do this.
+4. To record a link click as a named event, add `data-goatcounter-click="event-name"` to the link. The Resume links use `resume-pdf-click`. This records a click, not confirmation that the PDF finished opening or was read.
+
+   ```html
+   <a href="resume.pdf" data-goatcounter-click="resume-pdf-click">Resume</a>
+   ```
+
+5. Publish the changes, visit the live site, and check the GoatCounter dashboard for page paths and the named event. Browser privacy settings or extensions may block tracking.
+
+When using GoatCounter in another project, change the endpoint in `script.js` and update its production hostname/path guard to match that site's public URL. Country and device details are estimates based on request metadata and do not identify a person.
+
 ## Personalize before publishing
 
 - Replace the sample email address in `index.html` and the title/footer placeholders with final portfolio details.
@@ -44,6 +79,25 @@ The PDF, PNG, and MP4 are binary assets and cannot contain source-code comments;
 3. Set the source to **Deploy from a branch**, choose `main` and the `/(root)` folder, and save.
 4. Wait for the Pages deployment to finish, then use the URL shown in the Pages settings.
 5. For later updates, commit and push changes to `main`; GitHub Pages will publish them automatically.
+
+## GitHub Actions workflows
+
+### CodeQL
+
+The CodeQL workflow is defined in [`.github/workflows/codeql.yml`](./.github/workflows/codeql.yml). It analyzes the repository's JavaScript/TypeScript code using GitHub's CodeQL actions; `build-mode: none` is used because this static site has no compilation step.
+
+It runs:
+
+- On pushes to `main`.
+- On pull requests targeting `main`.
+- Every Monday at 06:30 UTC (10:30 AM UTC+4).
+- Manually from **Actions → CodeQL → Run workflow**.
+
+To add this workflow to another repository, copy the YAML file into that repository's `.github/workflows/` directory, adjust the branch and schedule if needed, and ensure GitHub Actions is enabled. View run results under **Actions → CodeQL**; security findings, when present, are available in the repository's **Security** tab.
+
+### GitHub Pages deployment
+
+With **Settings → Pages → Deploy from a branch** configured to publish `main` and `/(root)`, GitHub runs its managed `pages-build-deployment` workflow when the publishing source is updated. This workflow is created and maintained by GitHub, so it does not appear as a YAML file in this repository. A push to `main` can start both Pages deployment and CodeQL independently; a pull request or the scheduled CodeQL run does not normally deploy the site.
 
 ## Accessibility and browser behavior
 

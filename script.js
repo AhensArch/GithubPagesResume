@@ -9,32 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     goatCounterScript.src = 'https://gc.zgo.at/count.js';
     goatCounterScript.dataset.goatcounter = 'https://ahensarch.goatcounter.com/count';
     document.head.append(goatCounterScript);
-
-    document.querySelectorAll('[data-goatcounter-counter]').forEach(async counter => {
-      const path = counter.dataset.goatcounterCounter;
-
-      try {
-        const response = await fetch(
-          `https://ahensarch.goatcounter.com/counter/${encodeURIComponent(path)}.json`
-        );
-        if (response.status === 404 && path !== 'TOTAL') {
-          counter.textContent = '0';
-          return;
-        }
-        if (!response.ok) {
-          throw new Error(`Counter request failed with status ${response.status}`);
-        }
-
-        const result = await response.json();
-        if (typeof result.count !== 'string') {
-          throw new Error('Counter response did not contain a formatted count');
-        }
-        counter.textContent = result.count;
-      } catch (error) {
-        console.error('Unable to load the public GoatCounter count:', error);
-        counter.textContent = 'Unavailable';
-      }
-    });
   }
 
   // Keep the decorative paw cursor in sync with pointer movement and interactive elements.
